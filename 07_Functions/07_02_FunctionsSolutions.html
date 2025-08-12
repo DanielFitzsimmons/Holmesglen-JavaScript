@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>JavaScript Functions Solutions</title>
+	</head>
+
+	<body>
+		<script>
+			//Solution 1
+			function helloWorld() {
+				console.log("hello world 🌏");
+			}
+			helloWorld();
+
+			//Solution 2
+			function welcomeFunction(firstName, lastName, age) {
+				console.log(
+					"Hello 👋 " +
+						firstName +
+						" " +
+						lastName +
+						"! You are " +
+						age +
+						" years old 👶"
+				);
+			}
+			welcomeFunction("Jen", "Blue", 30);
+
+			//Solution 3
+			function simpleMultiply(numberOne, numberTwo) {
+				var answer = numberOne + numberTwo;
+				return answer;
+			}
+			console.log(simpleMultiply(10, 3));
+			console.log(simpleMultiply(5, 5));
+			//Solution 4
+			function randomNumber(multiplyValue) {
+				return Math.random() * multiplyValue;
+			}
+			randomNumber(10);
+			randomNumber(5);
+			//Solution 5
+			function checkOut() {
+				let milk = 4.59;
+				let bread = 3.45;
+				return milk + bread;
+			}
+			console.log(checkOut());
+			//Solution 6
+			function addTax(costOfItem, tax) {
+				var costOfItemWithTax;
+				//add 10% tax
+				costOfItemWithTax = costOfItem + (costOfItem / 100) * tax;
+				return costOfItemWithTax;
+			}
+			console.log(addTax(100, 10)); //Outputs 110
+			console.log(addTax(147, 10));
+		</script>
+	</body>
+</html>

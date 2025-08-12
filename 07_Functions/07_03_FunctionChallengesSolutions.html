@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Javascript Functions Challenges Solutions</title>
+	</head>
+
+	<body>
+		<script>
+			//Solution 1
+			function greeting() {
+				var time = new Date().getHours();
+				if (time < 12) {
+					return "Good morning";
+				} else if (time < 17) {
+					return "Good day";
+				} else {
+					return "Good evening";
+				}
+			}
+			console.log(greeting());
+
+			//Solution 2
+			function flip() {
+				var coinFace = Math.floor(Math.random() * 2);
+				console.log(coinFace);
+				if (coinFace == 1) {
+					return "Heads";
+				} else {
+					return "Tails";
+				}
+			}
+			console.log(flip());
+		</script>
+	</body>
+</html>

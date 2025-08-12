@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<title>Rock Paper Scissors Solutions</title>
+	</head>
+	<script>
+		//Solution 1
+		//1. Declare a variable called userChoice.
+		//2. Make the variable equal to the answer we get by asking the user "Do you choose rock, paper or scissors?"
+
+		var userChoice = prompt("Do you choose rock, paper or scissors?");
+
+		//3. Awesome! We now need the computer to make a choice. The game is only going to be fun if the computer chooses randomly. Luckily JavaScript has something that can help with this.
+		//If we declare a variable and make it equal to Math.random(), that variable will equal a number between 0 and 1.
+
+		var computerChoice = Math.random();
+		console.log(computerChoice);
+
+		//4. We have computerChoice but it now equals a random number between 0 and 1. We need to somehow translate this random number into a random choice of rock, paper, or scissors. How do we do this?!
+
+		//If computerChoice is between 0 and 0.33, make computerChoice equal to "rock".
+		//If computerChoice is between 0.34 and 0.66, make computerChoice equal to "paper".
+		//If computerChoice is between 0.67 and 1, make computerChoice equal to "scissors".
+
+		if (computerChoice < 0.33) {
+			computerChoice = "rock";
+		} else if (computerChoice > 0.34 && computerChoice < 0.66) {
+			computerChoice = "paper";
+		} else {
+			computerChoice = "scissors";
+		}
+
+		console.log("Computer: " + computerChoice);
+		console.log("User: " + userChoice);
+
+		//5. Now comes the fun part! We need to create a function. It will take two parameters (ie. the two choices made) and then return the winning choice.
+
+		//When programming a game like this, you have to first figure out all the various outcomes. One outcome is that the choice the user makes is equal to the choice the computer makes.
+
+		//6. Inside the function, write an if statement. If choice1 === choice2, then return "The result is a tie!"
+
+		function compare(choice1, choice2) {
+			if (choice1 === choice2) {
+				return "The result is a tie!";
+			} else if (choice1 === "rock") {
+				if (choice2 === "scissors") {
+					return "rock wins";
+				} else {
+					return "paper wins";
+				}
+			} else if (choice1 === "paper") {
+				if (choice2 === "rock") {
+					return "paper wins";
+				} else {
+					return "scissors wins";
+				}
+			} else if (choice1 === "scissors") {
+				if (choice2 === "rock") {
+					return "rock wins";
+				} else {
+					return "scissors wins";
+				}
+			}
+		}
+
+		var winner = compare(userChoice, computerChoice);
+		console.log(winner);
+
+		// Next Steps
+		// Congratulations on making your awesome game! But now comes the best bit. You have the skills to build a game of your own design! Below are some ideas:
+
+		// 1. What if a user makes an inappropriate choice like 'dog'? How can we extend the function to handle that?
+
+		// 2. What if players in the game could also choose Rope in this game?
+
+		// 3. In this version, if both players make the same choice, the game returns a tie. What if the game didn't end there but instead asked both players for new choices?
+	</script>
+
+	<body></body>
+</html>
